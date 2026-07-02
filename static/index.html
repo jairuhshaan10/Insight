@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Market Intelligence Consultancy System</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <main class="container">
+        <section class="hero">
+            <h1>AI Market Intelligence Consultancy System</h1>
+            <p>Generate a structured AI strategy report using a multi-agent consultancy workflow.</p>
+        </section>
+
+        <section class="card">
+            <form id="consultancyForm">
+                <label for="companyName">Company Name</label>
+                <input id="companyName" type="text" placeholder="Example: BrightBrew Coffee" required>
+
+                <label for="industry">Industry</label>
+                <input id="industry" type="text" placeholder="Example: Specialty coffee retail" required>
+
+                <label for="businessGoal">Business Goal or Problem</label>
+                <textarea id="businessGoal" rows="5" placeholder="Example: Increase customer retention and improve inventory planning" required></textarea>
+
+                <button type="submit" id="submitButton">Generate Report</button>
+            </form>
+        </section>
+
+        <section id="status" class="status hidden"></section>
+
+        <section id="reportSection" class="card hidden">
+            <h2>Generated Consultancy Report</h2>
+            <pre id="reportOutput"></pre>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
