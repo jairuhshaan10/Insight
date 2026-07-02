@@ -5,6 +5,7 @@ const statusText = document.getElementById("statusText");
 const reportSection = document.getElementById("reportSection");
 const reportOutput = document.getElementById("reportOutput");
 const copyButton = document.getElementById("copyButton");
+const exportButton = document.getElementById("exportButton");
 
 let latestReport = "";
 
@@ -23,10 +24,6 @@ function showStatus(message, type = "info") {
     if (type === "success") {
         statusBox.classList.add("success");
     }
-}
-
-function hideStatus() {
-    statusBox.classList.add("hidden");
 }
 
 function escapeHtml(value) {
@@ -97,16 +94,17 @@ form.addEventListener("submit", async function (event) {
     const businessGoal = cleanInput(document.getElementById("businessGoal").value);
 
     const analysisMode = document.querySelector(
-    'input[name="analysisMode"]:checked'
-).value;
+        'input[name="analysisMode"]:checked'
+    ).value;
 
     if (!companyName || !industry || !businessGoal) {
         showStatus("Please complete all fields before generating the report.", "error");
         return;
     }
 
-        setLoadingState(true);
+    setLoadingState(true);
     reportSection.classList.add("hidden");
+    exportButton.classList.add("hidden");
 
     showStatus(
         analysisMode === "deep"
@@ -121,11 +119,11 @@ form.addEventListener("submit", async function (event) {
                 "Content-Type": "application/json",
             },
             body: JSON.stringify({
-            company_name: companyName,
-            industry,
-            business_goal: businessGoal,
-            analysis_mode: analysisMode,
-        }),
+                company_name: companyName,
+                industry,
+                business_goal: businessGoal,
+                analysis_mode: analysisMode,
+            }),
         });
 
         const data = await response.json();
@@ -137,9 +135,16 @@ form.addEventListener("submit", async function (event) {
 
         latestReport = data.report;
         reportOutput.innerHTML = renderMarkdownLite(data.report);
+
+        exportButton.href = data.pdf_download_url;
+        exportButton.classList.remove("hidden");
         reportSection.classList.remove("hidden");
 
-        showStatus(`Report generated successfully. Saved to ${data.saved_path}.`, "success");
+        showStatus(
+            `Insight report generated successfully in ${data.mode} mode.`,
+            "success"
+        );
+
         reportSection.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch {
         showStatus("Could not connect to the backend server.", "error");

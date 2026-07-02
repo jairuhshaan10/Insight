@@ -3,18 +3,24 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AI Market Intelligence Consultancy System</title>
+
+    <title>Insight</title>
+    <meta
+        name="description"
+        content="Insight is an AI-powered market intelligence and consultancy report platform."
+    />
+
     <link rel="stylesheet" href="/static/styles.css" />
 </head>
 
 <body>
     <div class="page-shell">
         <header class="navbar">
-            <div class="brand">
-                <div class="brand-mark">AI</div>
+            <div class="brand" aria-label="Insight home">
+                <div class="brand-mark">I</div>
                 <div>
                     <p class="eyebrow">Market Intelligence</p>
-                    <h1>Consultancy System</h1>
+                    <h1>Insight</h1>
                 </div>
             </div>
 
@@ -25,14 +31,16 @@
             <section class="hero">
                 <div class="hero-copy">
                     <span class="badge">Enterprise AI Strategy Generator</span>
+
                     <h2>Generate polished AI consultancy reports in minutes.</h2>
+
                     <p>
-                        Enter a company, industry, and business goal. The system runs a sequential
-                        multi-agent workflow to produce market analysis, competitor intelligence,
-                        AI recommendations, and an implementation roadmap.
+                        Insight helps teams transform a business case into a structured AI
+                        consultancy report with market analysis, competitor intelligence,
+                        strategic recommendations, and an implementation roadmap.
                     </p>
 
-                    <div class="metrics">
+                    <div class="metrics" aria-label="Platform highlights">
                         <div>
                             <strong>6</strong>
                             <span>Specialist Agents</span>
@@ -79,26 +87,28 @@
                         </div>
 
                         <div class="field-group">
-    <label>Analysis Mode</label>
+                            <label>Analysis Mode</label>
 
-    <div class="mode-selector" role="radiogroup" aria-label="Analysis mode">
-        <label class="mode-card">
-            <input type="radio" name="analysisMode" value="fast" checked />
-            <span>
-                <strong>Fast Mode</strong>
-                <small>3 agents · quicker report · best for web use</small>
-            </span>
-        </label>
+                            <div class="mode-selector" role="radiogroup" aria-label="Analysis mode">
+                                <label class="mode-card">
+                                    <input type="radio" name="analysisMode" value="fast" checked />
+                                    <span class="mode-dot" aria-hidden="true"></span>
+                                    <span>
+                                        <strong>Fast Mode</strong>
+                                        <small>3 agents · quicker report · best for web use</small>
+                                    </span>
+                                </label>
 
-        <label class="mode-card">
-            <input type="radio" name="analysisMode" value="deep" />
-            <span>
-                <strong>Deep Mode</strong>
-                <small>6 agents · richer analysis · takes longer</small>
-            </span>
-        </label>
-    </div>
-</div>
+                                <label class="mode-card">
+                                    <input type="radio" name="analysisMode" value="deep" />
+                                    <span class="mode-dot" aria-hidden="true"></span>
+                                    <span>
+                                        <strong>Deep Mode</strong>
+                                        <small>6 agents · richer analysis · takes longer</small>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
 
                         <div class="field-group">
                             <label for="businessGoal">Business Goal or Problem</label>
@@ -127,14 +137,24 @@
                 <div class="report-header">
                     <div>
                         <p class="eyebrow">Generated Output</p>
-                        <h3>AI Consultancy Report</h3>
+                        <h3>Insight Report</h3>
                     </div>
 
-                    <button id="copyButton" class="secondary-button" type="button">
-                        Copy Report
-                    </button>
-                </div>
+                    <div class="report-actions">
+                        <button id="copyButton" class="secondary-button" type="button">
+                            Copy Report
+                        </button>
 
+                        <a
+                            id="exportButton"
+                            class="secondary-button export-button hidden"
+                            href="#"
+                            download
+                        >
+                            Export PDF
+                        </a>
+                    </div>
+                </div>
                 <article id="reportOutput" class="report-output"></article>
             </section>
         </main>

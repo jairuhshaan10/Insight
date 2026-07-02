@@ -1,7 +1,7 @@
 :root {
     --bg: #f5f9ff;
     --bg-soft: #eef6ff;
-    --card: rgba(255, 255, 255, 0.86);
+    --card: rgba(255, 255, 255, 0.88);
     --card-solid: #ffffff;
     --text: #102033;
     --muted: #5d7288;
@@ -126,6 +126,13 @@ button {
     font-weight: 700;
 }
 
+.badge {
+    padding: 9px 14px;
+    margin-bottom: 22px;
+    font-weight: 800;
+    font-size: 0.84rem;
+}
+
 .hero {
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(380px, 0.95fr);
@@ -135,13 +142,6 @@ button {
 
 .hero-copy {
     animation: fadeUp 500ms ease both;
-}
-
-.badge {
-    padding: 9px 14px;
-    margin-bottom: 22px;
-    font-weight: 800;
-    font-size: 0.84rem;
 }
 
 .hero h2 {
@@ -241,7 +241,6 @@ textarea {
     transition:
         border-color var(--transition),
         box-shadow var(--transition),
-        transform var(--transition),
         background var(--transition);
 }
 
@@ -266,6 +265,101 @@ textarea:focus {
     border-color: var(--primary);
     box-shadow: 0 0 0 5px rgba(24, 119, 242, 0.12);
     background: #ffffff;
+}
+
+.mode-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.mode-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+    align-items: flex-start;
+    min-height: 86px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.88);
+    cursor: pointer;
+    transition:
+        border-color var(--transition),
+        background var(--transition),
+        box-shadow var(--transition);
+}
+
+.mode-card:hover {
+    border-color: #9ccdf8;
+    background: #f8fbff;
+    box-shadow: 0 10px 24px rgba(24, 119, 242, 0.08);
+}
+
+.mode-card input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.mode-dot {
+    display: inline-flex;
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    border-radius: 999px;
+    border: 1.5px solid #9fb7ce;
+    background: #ffffff;
+    transition:
+        border-color var(--transition),
+        background var(--transition),
+        box-shadow var(--transition);
+}
+
+.mode-dot::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin: auto;
+    border-radius: 999px;
+    background: transparent;
+    transition: background var(--transition);
+}
+
+.mode-card strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--text);
+    font-size: 0.98rem;
+    letter-spacing: -0.02em;
+}
+
+.mode-card small {
+    display: block;
+    color: var(--muted);
+    line-height: 1.4;
+}
+
+.mode-card:has(input:checked) {
+    border-color: var(--primary);
+    background: linear-gradient(180deg, #eef6ff 0%, #ffffff 100%);
+    box-shadow: 0 12px 28px rgba(24, 119, 242, 0.12);
+}
+
+.mode-card:has(input:checked) .mode-dot {
+    border-color: var(--primary);
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(24, 119, 242, 0.1);
+}
+
+.mode-card:has(input:checked) .mode-dot::after {
+    background: var(--primary);
+}
+
+.mode-card:focus-within {
+    outline: 3px solid rgba(24, 119, 242, 0.18);
+    outline-offset: 3px;
 }
 
 #submitButton,
@@ -319,6 +413,7 @@ textarea:focus {
     padding: 11px 14px;
     color: var(--primary-dark);
     background: var(--primary-soft);
+    text-decoration: none;
 }
 
 .secondary-button:hover {
@@ -370,6 +465,12 @@ textarea:focus {
     margin-top: 30px;
     padding: 30px;
     animation: fadeUp 420ms ease both;
+}
+
+.report-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
 .report-output {
@@ -491,10 +592,22 @@ textarea:focus {
         grid-template-columns: 1fr;
     }
 
+    .mode-selector {
+        grid-template-columns: 1fr;
+    }
+
     .form-card,
     .report-card {
         padding: 20px;
         border-radius: 22px;
+    }
+
+    .report-actions {
+        width: 100%;
+    }
+
+    .report-actions .secondary-button {
+        flex: 1;
     }
 
     .report-output {
@@ -504,64 +617,5 @@ textarea:focus {
 
     .secondary-button {
         width: 100%;
-    }
-}
-
-.mode-selector {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-}
-
-.mode-card {
-    position: relative;
-    display: flex;
-    gap: 12px;
-    padding: 14px;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.8);
-    cursor: pointer;
-    transition:
-        border-color var(--transition),
-        background var(--transition),
-        box-shadow var(--transition),
-        transform var(--transition);
-}
-
-.mode-card:hover {
-    transform: translateY(-1px);
-    border-color: #9ccdf8;
-    box-shadow: var(--shadow-soft);
-}
-
-.mode-card input {
-    width: auto;
-    margin-top: 4px;
-    accent-color: var(--primary);
-}
-
-.mode-card strong {
-    display: block;
-    color: var(--text);
-    font-size: 0.96rem;
-    margin-bottom: 4px;
-}
-
-.mode-card small {
-    display: block;
-    color: var(--muted);
-    line-height: 1.35;
-}
-
-.mode-card:has(input:checked) {
-    border-color: var(--primary);
-    background: var(--primary-soft);
-    box-shadow: 0 12px 28px rgba(24, 119, 242, 0.15);
-}
-
-@media (max-width: 640px) {
-    .mode-selector {
-        grid-template-columns: 1fr;
     }
 }
