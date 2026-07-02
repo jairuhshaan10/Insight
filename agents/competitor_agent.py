@@ -13,6 +13,6 @@ def create_competitor_agent(llm) -> Agent:
             "customer value propositions, and differentiation strategy."
         ),
         llm=llm,
-        verbose=True,
+        verbose=False,
         allow_delegation=False,
     )

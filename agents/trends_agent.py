@@ -13,6 +13,6 @@ def create_trends_agent(llm) -> Agent:
             "into practical business implications."
         ),
         llm=llm,
-        verbose=True,
+        verbose=False,
         allow_delegation=False,
     )

@@ -14,6 +14,6 @@ def create_solutions_architect_agent(llm) -> Agent:
             "cost-aware, and aligned to business value."
         ),
         llm=llm,
-        verbose=True,
+        verbose=False,
         allow_delegation=False,
     )

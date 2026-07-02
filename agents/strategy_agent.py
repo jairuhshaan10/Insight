@@ -13,6 +13,6 @@ def create_strategy_agent(llm) -> Agent:
             "customer experience, and measurable business transformation."
         ),
         llm=llm,
-        verbose=True,
+        verbose=False,
         allow_delegation=False,
     )

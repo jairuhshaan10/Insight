@@ -3,7 +3,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ValidationError
 
-from crews.consultancy_crew import run_consultancy_pipeline
+from crews.fast_consultancy_crew import run_fast_consultancy_pipeline
 from models.business_case import BusinessCase
 from services.report_service import save_report
 from utils.logger import configure_logging, get_logger
@@ -47,7 +47,7 @@ def analyse_business(request: ConsultancyRequest):
             business_case.industry,
         )
 
-        report = run_consultancy_pipeline(business_case)
+        report = run_fast_consultancy_pipeline(business_case)
         report_path = save_report(business_case.company_name, report)
 
         return {

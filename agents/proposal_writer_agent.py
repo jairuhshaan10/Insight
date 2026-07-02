@@ -13,6 +13,6 @@ def create_proposal_writer_agent(llm) -> Agent:
             "Your reports are concise, practical, structured, and action-oriented."
         ),
         llm=llm,
-        verbose=True,
+        verbose=False,
         allow_delegation=False,
     )

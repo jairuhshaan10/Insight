@@ -14,6 +14,6 @@ def create_market_research_agent(llm) -> Agent:
             "when live market data is not available."
         ),
         llm=llm,
-        verbose=True,
+        verbose=False,
         allow_delegation=False,
     )
