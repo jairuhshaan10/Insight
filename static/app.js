@@ -96,14 +96,23 @@ form.addEventListener("submit", async function (event) {
     const industry = cleanInput(document.getElementById("industry").value);
     const businessGoal = cleanInput(document.getElementById("businessGoal").value);
 
+    const analysisMode = document.querySelector(
+    'input[name="analysisMode"]:checked'
+).value;
+
     if (!companyName || !industry || !businessGoal) {
         showStatus("Please complete all fields before generating the report.", "error");
         return;
     }
 
-    setLoadingState(true);
+        setLoadingState(true);
     reportSection.classList.add("hidden");
-    showStatus("Running the multi-agent consultancy workflow. This may take a few minutes.");
+
+    showStatus(
+        analysisMode === "deep"
+            ? "Running Deep Mode with 6 specialist agents. This may take several minutes."
+            : "Running Fast Mode with 3 specialist agents. This should be quicker."
+    );
 
     try {
         const response = await fetch("/api/analyse", {
@@ -112,10 +121,11 @@ form.addEventListener("submit", async function (event) {
                 "Content-Type": "application/json",
             },
             body: JSON.stringify({
-                company_name: companyName,
-                industry,
-                business_goal: businessGoal,
-            }),
+            company_name: companyName,
+            industry,
+            business_goal: businessGoal,
+            analysis_mode: analysisMode,
+        }),
         });
 
         const data = await response.json();
