@@ -1,22 +1,92 @@
 const form = document.getElementById("consultancyForm");
 const submitButton = document.getElementById("submitButton");
 const statusBox = document.getElementById("status");
+const statusText = document.getElementById("statusText");
 const reportSection = document.getElementById("reportSection");
 const reportOutput = document.getElementById("reportOutput");
+const copyButton = document.getElementById("copyButton");
 
-function showStatus(message, isError = false) {
-    statusBox.textContent = message;
-    statusBox.classList.remove("hidden");
-
-    if (isError) {
-        statusBox.classList.add("error");
-    } else {
-        statusBox.classList.remove("error");
-    }
-}
+let latestReport = "";
 
 function cleanInput(value) {
     return value.trim().replace(/\s+/g, " ");
+}
+
+function showStatus(message, type = "info") {
+    statusText.textContent = message;
+    statusBox.classList.remove("hidden", "error", "success");
+
+    if (type === "error") {
+        statusBox.classList.add("error");
+    }
+
+    if (type === "success") {
+        statusBox.classList.add("success");
+    }
+}
+
+function hideStatus() {
+    statusBox.classList.add("hidden");
+}
+
+function escapeHtml(value) {
+    return value
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+}
+
+function renderMarkdownLite(markdown) {
+    let html = escapeHtml(markdown);
+
+    html = html.replace(/^### (.*$)/gim, "<h3>$1</h3>");
+    html = html.replace(/^## (.*$)/gim, "<h2>$1</h2>");
+    html = html.replace(/^# (.*$)/gim, "<h1>$1</h1>");
+    html = html.replace(/\*\*(.*?)\*\*/gim, "<strong>$1</strong>");
+
+    const lines = html.split("\n");
+    let output = "";
+    let inList = false;
+
+    for (const line of lines) {
+        const trimmed = line.trim();
+
+        if (trimmed.startsWith("- ")) {
+            if (!inList) {
+                output += "<ul>";
+                inList = true;
+            }
+            output += `<li>${trimmed.slice(2)}</li>`;
+        } else {
+            if (inList) {
+                output += "</ul>";
+                inList = false;
+            }
+
+            if (
+                trimmed.startsWith("<h1>") ||
+                trimmed.startsWith("<h2>") ||
+                trimmed.startsWith("<h3>")
+            ) {
+                output += trimmed;
+            } else if (trimmed) {
+                output += `<p>${trimmed}</p>`;
+            }
+        }
+    }
+
+    if (inList) {
+        output += "</ul>";
+    }
+
+    return output;
+}
+
+function setLoadingState(isLoading) {
+    submitButton.disabled = isLoading;
+    submitButton.querySelector(".button-text").textContent = isLoading
+        ? "Generating Report..."
+        : "Generate Consultancy Report";
 }
 
 form.addEventListener("submit", async function (event) {
@@ -27,14 +97,13 @@ form.addEventListener("submit", async function (event) {
     const businessGoal = cleanInput(document.getElementById("businessGoal").value);
 
     if (!companyName || !industry || !businessGoal) {
-        showStatus("Please fill in all fields.", true);
+        showStatus("Please complete all fields before generating the report.", "error");
         return;
     }
 
-    submitButton.disabled = true;
-    submitButton.textContent = "Generating report...";
+    setLoadingState(true);
     reportSection.classList.add("hidden");
-    showStatus("Running multi-agent consultancy pipeline. This may take a few minutes.");
+    showStatus("Running the multi-agent consultancy workflow. This may take a few minutes.");
 
     try {
         const response = await fetch("/api/analyse", {
@@ -44,7 +113,7 @@ form.addEventListener("submit", async function (event) {
             },
             body: JSON.stringify({
                 company_name: companyName,
-                industry: industry,
+                industry,
                 business_goal: businessGoal,
             }),
         });
@@ -52,18 +121,33 @@ form.addEventListener("submit", async function (event) {
         const data = await response.json();
 
         if (!response.ok || !data.success) {
-            showStatus(data.message || "Something went wrong.", true);
+            showStatus(data.message || "The report could not be generated.", "error");
             return;
         }
 
-        reportOutput.textContent = data.report;
+        latestReport = data.report;
+        reportOutput.innerHTML = renderMarkdownLite(data.report);
         reportSection.classList.remove("hidden");
-        showStatus(`Report generated successfully. Saved to: ${data.saved_path}`);
 
-    } catch (error) {
-        showStatus("Could not connect to the backend server.", true);
+        showStatus(`Report generated successfully. Saved to ${data.saved_path}.`, "success");
+        reportSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch {
+        showStatus("Could not connect to the backend server.", "error");
     } finally {
-        submitButton.disabled = false;
-        submitButton.textContent = "Generate Report";
+        setLoadingState(false);
+    }
+});
+
+copyButton.addEventListener("click", async function () {
+    if (!latestReport) return;
+
+    try {
+        await navigator.clipboard.writeText(latestReport);
+        copyButton.textContent = "Copied";
+        setTimeout(() => {
+            copyButton.textContent = "Copy Report";
+        }, 1400);
+    } catch {
+        showStatus("Could not copy the report. Please select and copy it manually.", "error");
     }
 });

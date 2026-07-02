@@ -1,39 +1,122 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AI Market Intelligence Consultancy System</title>
-    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="/static/styles.css" />
 </head>
+
 <body>
-    <main class="container">
-        <section class="hero">
-            <h1>AI Market Intelligence Consultancy System</h1>
-            <p>Generate a structured AI strategy report using a multi-agent consultancy workflow.</p>
-        </section>
+    <div class="page-shell">
+        <header class="navbar">
+            <div class="brand">
+                <div class="brand-mark">AI</div>
+                <div>
+                    <p class="eyebrow">Market Intelligence</p>
+                    <h1>Consultancy System</h1>
+                </div>
+            </div>
 
-        <section class="card">
-            <form id="consultancyForm">
-                <label for="companyName">Company Name</label>
-                <input id="companyName" type="text" placeholder="Example: BrightBrew Coffee" required>
+            <div class="nav-pill">Multi-Agent Strategy Engine</div>
+        </header>
 
-                <label for="industry">Industry</label>
-                <input id="industry" type="text" placeholder="Example: Specialty coffee retail" required>
+        <main>
+            <section class="hero">
+                <div class="hero-copy">
+                    <span class="badge">Enterprise AI Strategy Generator</span>
+                    <h2>Generate polished AI consultancy reports in minutes.</h2>
+                    <p>
+                        Enter a company, industry, and business goal. The system runs a sequential
+                        multi-agent workflow to produce market analysis, competitor intelligence,
+                        AI recommendations, and an implementation roadmap.
+                    </p>
 
-                <label for="businessGoal">Business Goal or Problem</label>
-                <textarea id="businessGoal" rows="5" placeholder="Example: Increase customer retention and improve inventory planning" required></textarea>
+                    <div class="metrics">
+                        <div>
+                            <strong>6</strong>
+                            <span>Specialist Agents</span>
+                        </div>
+                        <div>
+                            <strong>7</strong>
+                            <span>Report Sections</span>
+                        </div>
+                        <div>
+                            <strong>Local</strong>
+                            <span>LLM Ready</span>
+                        </div>
+                    </div>
+                </div>
 
-                <button type="submit" id="submitButton">Generate Report</button>
-            </form>
-        </section>
+                <section class="form-card" aria-labelledby="form-title">
+                    <div class="card-header">
+                        <div>
+                            <p class="eyebrow">New Analysis</p>
+                            <h3 id="form-title">Business Case Details</h3>
+                        </div>
+                    </div>
 
-        <section id="status" class="status hidden"></section>
+                    <form id="consultancyForm">
+                        <div class="field-group">
+                            <label for="companyName">Company Name</label>
+                            <input
+                                id="companyName"
+                                type="text"
+                                placeholder="BrightBrew Coffee"
+                                autocomplete="organization"
+                                required
+                            />
+                        </div>
 
-        <section id="reportSection" class="card hidden">
-            <h2>Generated Consultancy Report</h2>
-            <pre id="reportOutput"></pre>
-        </section>
-    </main>
+                        <div class="field-group">
+                            <label for="industry">Industry</label>
+                            <input
+                                id="industry"
+                                type="text"
+                                placeholder="Specialty coffee retail"
+                                required
+                            />
+                        </div>
+
+                        <div class="field-group">
+                            <label for="businessGoal">Business Goal or Problem</label>
+                            <textarea
+                                id="businessGoal"
+                                rows="5"
+                                placeholder="Increase customer retention and improve inventory planning"
+                                required
+                            ></textarea>
+                        </div>
+
+                        <button type="submit" id="submitButton">
+                            <span class="button-text">Generate Consultancy Report</span>
+                            <span class="button-icon">→</span>
+                        </button>
+                    </form>
+                </section>
+            </section>
+
+            <section id="status" class="status hidden" role="status" aria-live="polite">
+                <div class="spinner"></div>
+                <span id="statusText"></span>
+            </section>
+
+            <section id="reportSection" class="report-card hidden">
+                <div class="report-header">
+                    <div>
+                        <p class="eyebrow">Generated Output</p>
+                        <h3>AI Consultancy Report</h3>
+                    </div>
+
+                    <button id="copyButton" class="secondary-button" type="button">
+                        Copy Report
+                    </button>
+                </div>
+
+                <article id="reportOutput" class="report-output"></article>
+            </section>
+        </main>
+    </div>
 
     <script src="/static/app.js"></script>
 </body>
